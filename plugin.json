@@ -620,7 +620,17 @@
             "type": "novel",
             "locale": "vi_VN"
         },
-        {
+                {
+            "name": "TruyenC.com",
+            "author": "ban",
+            "path": "https://raw.githubusercontent.com/StarvingHunter/ext/main/novel/truyenc.com/plugin.zip",
+            "version": 1,
+            "source": "https://truyenc.com",
+            "icon": "https://raw.githubusercontent.com/StarvingHunter/ext/main/novel/truyenc.com/icon.png",
+            "description": "Truyện ma, truyện cười, truyện 18+, kiếm hiệp",
+            "type": "novel",
+            "locale": "vi_VN"
+        },{
             "name": "TruyenC",
             "author": "ivanzzz",
             "path": "https://raw.githubusercontent.com/Ivan1hai/ext/main/novel/truyenc_ok/plugin.zip",
