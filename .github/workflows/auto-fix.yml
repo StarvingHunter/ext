@@ -1,28 +1,37 @@
-name: Auto Replace truyenc.net to truyenc.com
+name: Kiem tra link truyenc
 
 on:
-  schedule:
-    - cron: '0 0 * * 0'
   workflow_dispatch:
 
-jobs:
-  replace-and-commit:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
+permissions:
+  contents: read
 
+jobs:
+  check:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Tai ma nguon
         uses: actions/checkout@v4
 
-      - name: Find and replace link
-        uses: jacobtomlinson/gha-find-replace@v3
-        with:
-          find: "truyenc.net"
-          replace: "truyenc.com"
-          regex: false
+      - name: Quet file thuong va file trong zip
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile
 
-      - name: Commit and push changes
-        uses: stefanzweifel/git-auto-commit-action@v4
-        with:
-          commit_message: "Auto: replace truyenc.net with truyenc.com"
+          def scan(name, data):
+              text = data.decode("utf-8", errors="ignore")
+              for number, line in enumerate(text.splitlines(), 1):
+                  plain = line.replace("\\", "")
+                  if "truyenc.net" in plain or "truyenc.com" in plain:
+                      print(f"{name} | dong {number} | {line.strip()[:200]}")
+
+          for path in pathlib.Path(".").rglob("*"):
+              if not path.is_file() or path.parts[0] in (".git", ".github"):
+                  continue
+              if path.suffix == ".zip":
+                  with zipfile.ZipFile(path) as z:
+                      for item in z.namelist():
+                          scan(f"{path} -> {item}", z.read(item))
+              else:
+                  scan(str(path), path.read_bytes())
+          PY
