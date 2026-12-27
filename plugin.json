@@ -1,19 +1,19 @@
 {
-    "metadata": {
-        "author": "ivanzzz",
-        "description": "Danh sách plugin vBook"
-    },
-    "data": [
-                {
-            "name": "TruyenC.com",
-            "author": "ban",
-            "path": "https://raw.githubusercontent.com/StarvingHunter/ext/main/novel/truyenc.com/plugin.zip",
-            "version": 5,
-            "source": "https://truyenc.com",
-            "icon": "https://raw.githubusercontent.com/StarvingHunter/ext/main/novel/truyenc.com/icon.png",
-            "description": "Truyện ma, truyện cười, truyện 18+, kiếm hiệp",
-            "type": "novel",
-            "locale": "vi_VN"
-        }
-    ]
+  "metadata": {
+    "author": "ivanzzz",
+    "description": "Danh sách plugin vBook"
+  },
+  "data": [
+    {
+      "name": "TruyenC.com",
+      "author": "ban",
+      "path": "https://raw.githubusercontent.com/StarvingHunter/ext/main/novel/truyenc.com/plugin.zip",
+      "version": 6,
+      "source": "https://truyenc.com",
+      "icon": "https://raw.githubusercontent.com/StarvingHunter/ext/main/novel/truyenc.com/icon.png",
+      "description": "Truyện ma, truyện cười, kiếm hiệp",
+      "type": "novel",
+      "locale": "vi_VN"
+    }
+  ]
 }
